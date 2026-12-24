@@ -167,14 +167,18 @@ by the old inspection.
 ## After the first round
 
 Follow-up rounds have no independent checker gate. The primary repairs code and
-coordinates the existing runner's affected cases, assigning each new artifact
+coordinates the existing runner's new or affected cases, assigning each new artifact
 to one capable inspector. Before a visual case is recaptured, its fixture data
 is written into that round's review notes, and each round's review notes record
 the reusable test data identifiers ([report.md](report.md#workflow)). Preserve its attributable inspection record and disclose
-changes in the narrative tail. Preserve
-unaffected results with their original provenance. If scope,
+changes in the narrative tail. Put only checks added or re-verified in this round into `plan[]` and `cases[]`;
+omit unaffected checks from both — even when `userReview` is not `accept` — so
+the acceptance page preserves their earlier-round evidence and provenance
+automatically, and never copy prior artifacts into the new round's `assets/`
+except an unchanged `before` baseline paired with fresh `after` evidence
+([round rules](../SKILL.md#rounds-are-immutable--repair-means-a-new-round)). If scope,
 surface, or business goal materially changes, it obtains any user-owned decision
 and revises the plan. Published rounds remain immutable; follow existing
-new-round rules. Reuse valid environment facts, plan sections, artifacts and
+new-round rules. Reuse valid environment facts, plan criteria context, and
 inspection records rather than reacquiring them. No per-case approval loop or
 third full audit agent; bounded execution and new-artifact inspection may remain delegated.
