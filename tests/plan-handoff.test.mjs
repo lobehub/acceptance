@@ -108,6 +108,7 @@ for (const [server, browserOrigin] of [
       verifyRunId: runId,
       roundIndex: 3,
       acceptanceUrl: url,
+      roundUrl: `${url}?r=3`,
     });
   });
 }
@@ -127,7 +128,9 @@ test("artifact plans use the same lookup without resubmitting evidence", (t) => 
 test("a CLI without `lh acceptance plan` falls back to `lh verify plan state`", (t) => {
   const result = handoff(t, { legacyCli: true });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).acceptanceUrl, `https://lobehub.com/acceptance/${acceptanceId}`);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.acceptanceUrl, `https://lobehub.com/acceptance/${acceptanceId}`);
+  assert.equal(output.roundUrl, `https://lobehub.com/acceptance/${acceptanceId}?r=3`);
 });
 
 test("unrelated doctor failures do not discard a resolved server", (t) => {
@@ -149,6 +152,16 @@ for (const [name, options] of [
     { run: { ...attachedRun, operationId: "another-operation" } },
   ],
   ["missing round index", { run: { ...attachedRun, roundIndex: null } }],
+  [
+    "omitted round index",
+    { run: { id: runId, operationId, acceptanceId } },
+  ],
+  ["zero round index", { run: { ...attachedRun, roundIndex: 0 } }],
+  ["string round index", { run: { ...attachedRun, roundIndex: "3" } }],
+  [
+    "unsafe round index",
+    { run: { ...attachedRun, roundIndex: Number.MAX_SAFE_INTEGER + 1 } },
+  ],
 ]) {
   test(`plan handoff refuses ${name} without printing a fabricated link`, (t) => {
     const result = handoff(t, options);
