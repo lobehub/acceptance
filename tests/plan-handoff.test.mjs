@@ -108,6 +108,7 @@ for (const [server, browserOrigin] of [
       verifyRunId: runId,
       roundIndex: 3,
       acceptanceUrl: url,
+      roundUrl: `${url}?r=3`,
     });
   });
 }
@@ -127,7 +128,9 @@ test("artifact plans use the same lookup without resubmitting evidence", (t) => 
 test("a CLI without `lh acceptance plan` falls back to `lh verify plan state`", (t) => {
   const result = handoff(t, { legacyCli: true });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).acceptanceUrl, `https://lobehub.com/acceptance/${acceptanceId}`);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.acceptanceUrl, `https://lobehub.com/acceptance/${acceptanceId}`);
+  assert.equal(output.roundUrl, `https://lobehub.com/acceptance/${acceptanceId}?r=3`);
 });
 
 test("unrelated doctor failures do not discard a resolved server", (t) => {
