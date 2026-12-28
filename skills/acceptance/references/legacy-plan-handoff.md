@@ -43,7 +43,7 @@ try {
 const runId = state?.verifyRunId;
 if (!runId) throw new Error('Handoff blocked: the operation has no verification run.');
 const run = query('acceptance', 'run', 'get', runId);
-if (run?.id !== runId || run.operationId !== operationId || !run.acceptanceId || !Number.isInteger(run.roundIndex) || run.roundIndex < 1) {
+if (run?.id !== runId || run.operationId !== operationId || !run.acceptanceId || !Number.isSafeInteger(run.roundIndex) || run.roundIndex < 1) {
   throw new Error('Handoff blocked: the operation run must already be attached to an acceptance and round.');
 }
 const acceptanceUrl = new URL(`/acceptance/${encodeURIComponent(run.acceptanceId)}`, origin);

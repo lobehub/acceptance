@@ -408,17 +408,21 @@ actually executed:
   local path the reply carries.
 - **Operation-plan round:** copy `roundUrl` returned by
   `lh acceptance run ingest --operation <id> --json` verbatim. If the CLI omits
-  `roundUrl` and returns `acceptanceUrl` with a positive integer `roundIndex` in
-  the same response, append `?r=<roundIndex>` (fall back to `acceptanceUrl` if
-  `roundIndex` is also absent; never guess a round index). When the plan needed
-  no ingest, or the CLI predates plan-round ingest, follow the read-only
+  `roundUrl` and returns `acceptanceUrl` with a positive safe integer
+  `roundIndex` in the same response, set `r=<roundIndex>` with `URL`
+  (`searchParams.set('r', String(roundIndex))` and `searchParams.delete('turn')`;
+  if `roundIndex` is `null`, absent, or invalid, fall back to `acceptanceUrl`,
+  never guessing a round index). When the plan needed no ingest, or the CLI
+  returns neither `roundUrl` nor `acceptanceUrl` (such as an older CLI returning
+  only an internal `url`), follow the read-only
   [plan handoff lookup](references/plan-format.md#resolve-the-plan-rounds-handoff-links)
   and copy its `roundUrl`. Do not ingest without `--operation`, create another
   acceptance, or resubmit evidence merely to obtain a link.
 
-Never guess a host, acceptance ID, or round index. Only append `?r=<roundIndex>`
-from the same CLI response's `roundIndex` when `roundUrl` is omitted, or use the
-documented plan lookup when a CLI returns only an internal run URL. If the run
+Never guess a host, acceptance ID, or round index. Only set `r=<roundIndex>` via
+`URL` from the same CLI response's `roundIndex` when `roundUrl` is omitted, or
+use the documented plan lookup when a CLI returns neither `roundUrl` nor
+`acceptanceUrl`. If the run
 has no acceptance association or the lookup fails, report the handoff as blocked
 and preserve the submitted evidence; do not declare delivery complete or
 fabricate a link.

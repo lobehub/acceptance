@@ -152,6 +152,16 @@ for (const [name, options] of [
     { run: { ...attachedRun, operationId: "another-operation" } },
   ],
   ["missing round index", { run: { ...attachedRun, roundIndex: null } }],
+  [
+    "omitted round index",
+    { run: { id: runId, operationId, acceptanceId } },
+  ],
+  ["zero round index", { run: { ...attachedRun, roundIndex: 0 } }],
+  ["string round index", { run: { ...attachedRun, roundIndex: "3" } }],
+  [
+    "unsafe round index",
+    { run: { ...attachedRun, roundIndex: Number.MAX_SAFE_INTEGER + 1 } },
+  ],
 ]) {
   test(`plan handoff refuses ${name} without printing a fabricated link`, (t) => {
     const result = handoff(t, options);
