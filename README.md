@@ -335,7 +335,7 @@ Git tags provide the snapshots used for fixed-version installs. GitHub Release p
 
 </details>
 
-Copyright © 2026 [LobeHub][profile]. <br />
+Copyright © 2027 [LobeHub][profile]. <br />
 This project is [Apache License 2.0](./LICENSE) licensed.
 
 [issues]: https://github.com/lobehub/acceptance/issues
